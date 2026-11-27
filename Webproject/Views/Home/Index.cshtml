@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <h1>Welcome to Arena Arcade</h1>
+    <p>Select a game below to start playing</p>
+</section>
+
+<section class="games-grid">
+    <div class="game-card">
+        <div>
+            <h2>Stickman Fight</h2>
+            <p>2D arena combat with punches, kicks, blocking, and AI or 2-player local battles.</p>
+        </div>
+        <a class="btn-primary" asp-controller="Stickman" asp-action="Index">Play Stickman Fight</a>
+    </div>
+
+    <div class="game-card">
+        <div>
+            <h2>Nim</h2>
+            <p>Mathematical stone-removal strategy game featuring Normal and Misère rules.</p>
+        </div>
+        <a class="btn-primary" asp-controller="Nim" asp-action="Index">Play Nim</a>
+    </div>
+
+    <div class="game-card">
+        <div>
+            <h2>Tic-Tac-Toe</h2>
+            <p>Classic 3x3 grid duel (Amina's Module).</p>
+        </div>
+        <a class="btn-primary" asp-controller="TicTacToe" asp-action="Index">Play Tic-Tac-Toe</a>
+    </div>
+</section>

@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Arena Arcade</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <header class="navbar">
+        <a class="brand" asp-controller="Home" asp-action="Index">ARENA ARCADE</a>
+        <nav class="nav-links">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Stickman" asp-action="Index">Stickman Fight</a>
+            <a asp-controller="Nim" asp-action="Index">Nim</a>
+            <a asp-controller="TicTacToe" asp-action="Index">Tic-Tac-Toe</a>
+            <a asp-controller="Leaderboard" asp-action="Index">Leaderboard</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <span>Arena Arcade &copy; 2026</span>
+    </footer>
+
+    <script src="~/js/game-bridge.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

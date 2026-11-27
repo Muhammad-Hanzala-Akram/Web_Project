@@ -1,0 +1,48 @@
+@model IEnumerable<Webproject.Models.Entities.MatchResult>
+@{
+    ViewData["Title"] = "Leaderboard";
+}
+
+<div style="background:#01172e; border:1px solid #1e3a5f; border-radius:12px; padding:2rem;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h1>Arena Leaderboard</h1>
+        <div style="display:flex; gap:0.6rem;">
+            <a class="btn-primary" asp-action="Index">All Games</a>
+            <a class="btn-primary" asp-action="Index" asp-route-gameCode="Nim">Nim</a>
+            <a class="btn-primary" asp-action="Index" asp-route-gameCode="StickmanFight">Stickman</a>
+            <a class="btn-primary" asp-action="Index" asp-route-gameCode="TicTacToe">Tic-Tac-Toe</a>
+        </div>
+    </div>
+
+    <table style="width:100%; border-collapse:collapse; text-align:left;">
+        <thead>
+            <tr style="border-bottom:2px solid #1e3a5f; color:#38bdf8;">
+                <th style="padding:0.8rem;">#</th>
+                <th style="padding:0.8rem;">Player</th>
+                <th style="padding:0.8rem;">Game</th>
+                <th style="padding:0.8rem;">Outcome</th>
+                <th style="padding:0.8rem;">Score</th>
+                <th style="padding:0.8rem;">Moves/Hits</th>
+                <th style="padding:0.8rem;">Time (s)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int rank = 1;
+            }
+            @foreach (var item in Model)
+            {
+                <tr style="border-bottom:1px solid #1e3a5f;">
+                    <td style="padding:0.8rem;">@rank</td>
+                    <td style="padding:0.8rem;">@item.User.Username</td>
+                    <td style="padding:0.8rem;">@item.Game.GameTitle</td>
+                    <td style="padding:0.8rem;">@item.Outcome</td>
+                    <td style="padding:0.8rem; font-weight:700; color:#38bdf8;">@item.Score</td>
+                    <td style="padding:0.8rem;">@item.MovesCount</td>
+                    <td style="padding:0.8rem;">@item.DurationSeconds</td>
+                </tr>
+                rank++;
+            }
+        </tbody>
+    </table>
+</div>

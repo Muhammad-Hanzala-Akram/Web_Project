@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Stickman Fight";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/stickman.css" />
+}
+
+<div class="arena-wrapper">
+    <div class="arena-header">
+        <h1>Stickman Arena</h1>
+        <div class="arena-controls">
+            <select id="fightMode">
+                <option value="pve">Player 1 vs CPU</option>
+                <option value="pvp">Player 1 vs Player 2</option>
+            </select>
+            <button id="restartFightBtn" class="btn-primary" type="button">Restart Match</button>
+        </div>
+    </div>
+
+    <div class="hud-bar">
+        <div class="health-box">
+            <span>Player 1 (Blue)</span>
+            <div class="hp-track"><div id="p1Hp" class="hp-fill p1"></div></div>
+        </div>
+        <div id="fightTimer" class="timer-box">60</div>
+        <div class="health-box right">
+            <span id="p2Label">CPU (Red)</span>
+            <div class="hp-track"><div id="p2Hp" class="hp-fill p2"></div></div>
+        </div>
+    </div>
+
+    <div class="canvas-container">
+        <canvas id="fightCanvas" width="900" height="420"></canvas>
+        <div id="fightBanner" class="fight-overlay hidden"></div>
+    </div>
+
+    <div class="controls-guide">
+        <div><strong>Player 1:</strong> A / D (Move) | W (Jump) | F (Punch) | G (Kick) | S (Block)</div>
+        <div><strong>Player 2:</strong> Left / Right Arrows (Move) | Up (Jump) | K (Punch) | L (Kick) | Down (Block)</div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/stickman.js"></script>
+}

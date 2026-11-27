@@ -1,0 +1,128 @@
+﻿.arena-wrapper {
+    background-color: #01172e;
+    border: 1px solid #1e3a5f;
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.arena-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.arena-controls {
+    display: flex;
+    gap: 0.8rem;
+}
+
+    .arena-controls select {
+        background-color: #010b19;
+        color: #ffffff;
+        border: 1px solid #38bdf8;
+        padding: 0.5rem 0.9rem;
+        border-radius: 6px;
+    }
+
+.hud-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.health-box {
+    flex: 1;
+}
+
+    .health-box.right {
+        text-align: right;
+    }
+
+    .health-box span {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+        color: #cbd5e1;
+    }
+
+.hp-track {
+    width: 100%;
+    height: 22px;
+    background-color: #010b19;
+    border: 2px solid #334155;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.hp-fill {
+    height: 100%;
+    width: 100%;
+    transition: width 0.15s ease-out;
+}
+
+    .hp-fill.p1 {
+        background-color: #38bdf8;
+    }
+
+    .hp-fill.p2 {
+        background-color: #f43f5e;
+        float: right;
+    }
+
+.timer-box {
+    background-color: #010b19;
+    border: 2px solid #38bdf8;
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+}
+
+.canvas-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#fightCanvas {
+    background: linear-gradient(180deg, #020617 0%, #0f172a 82%, #1e293b 82%, #0f172a 100%);
+    border: 2px solid #1e3a5f;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.fight-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(1, 11, 25, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #38bdf8;
+    border-radius: 8px;
+}
+
+    .fight-overlay.hidden {
+        display: none;
+    }
+
+.controls-guide {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #94a3b8;
+    background-color: #010b19;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+}

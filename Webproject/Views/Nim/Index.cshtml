@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Nim";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/nim.css" />
+}
+
+<div class="nim-wrapper">
+    <h1>Nim Strategy Game</h1>
+
+    <div class="nim-controls">
+        <label>
+            Mode:
+            <select id="nimMode">
+                <option value="pvp">Player vs Player</option>
+                <option value="pve">Player vs Computer</option>
+            </select>
+        </label>
+
+        <label>
+            Rule:
+            <select id="nimRule">
+                <option value="normal">Normal (Last stone wins)</option>
+                <option value="misere">Misère (Last stone loses)</option>
+            </select>
+        </label>
+
+        <button id="nimRestartBtn" class="btn-primary" type="button">New Game</button>
+    </div>
+
+    <div id="nimStatus" class="status-banner">Player 1's Turn</div>
+    <div id="nimBoard" class="piles-container"></div>
+
+    <div class="action-bar">
+        <span id="selectionInfo">Select stones from a single pile</span>
+        <button id="confirmMoveBtn" class="btn-confirm" type="button" disabled>Confirm Move</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/nim.js"></script>
+}
