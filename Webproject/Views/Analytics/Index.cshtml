@@ -1,0 +1,109 @@
+﻿@model Webproject.Models.Viewmodels.AnalyticsDashboardViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Arena Analytics";
+    var gameLabels = JsonSerializer.Serialize(Model.GameBreakdown.Select(g => g.GameTitle));
+    var gameCounts = JsonSerializer.Serialize(Model.GameBreakdown.Select(g => g.MatchesPlayed));
+    var gameAvgScores = JsonSerializer.Serialize(Model.GameBreakdown.Select(g => g.AverageScore));
+}
+
+<div style="display:flex; flex-direction:column; gap:1.5rem;">
+    <!-- KPI Summary Cards -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+        <div style="background:#01172e; border:1px solid #1e3a5f; border-radius:12px; padding:1.25rem;">
+            <div style="color:#94a3b8; font-size:0.85rem;">Total Matches</div>
+            <div style="font-size:1.8rem; font-weight:700; color:#38bdf8;">@Model.TotalMatches</div>
+        </div>
+        <div style="background:#01172e; border:1px solid #1e3a5f; border-radius:12px; padding:1.25rem;">
+            <div style="color:#94a3b8; font-size:0.85rem;">Global Win Rate</div>
+            <div style="font-size:1.8rem; font-weight:700; color:#34d399;">@Model.WinRatePercentage%</div>
+        </div>
+        <div style="background:#01172e; border:1px solid #1e3a5f; border-radius:12px; padding:1.25rem;">
+            <div style="color:#94a3b8; font-size:0.85rem;">Avg Match Duration</div>
+            <div style="font-size:1.8rem; font-weight:700; color:#facc15;">@Model.AverageDurationSeconds s</div>
+        </div>
+        <div style="background:#01172e; border:1px solid #1e3a5f; border-radius:12px; padding:1.25rem;">
+            <div style="color:#94a3b8; font-size:0.85rem;">Most Played Arena</div>
+            <div style="font-size:1.4rem; font-weight:700; color:#f472b6; margin-top:0.3rem;">@Model.MostPlayedGame</div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.5rem;">
+        <div style="background:#01172e; border:1px solid #1e3a5f; border-radius:12px; padding:1.5rem;">
+            <h3 style="margin-bottom:1rem; color:#38bdf8;">Matches Per Game</h3>
+            <canvas id="matchesChart" height="180"></canvas>
+        </div>
+        <div style="background:#01172e; border:1px solid #1e3a5f; border-radius:12px; padding:1.5rem;">
+            <h3 style="margin-bottom:1rem; color:#38bdf8;">Average Score By Game</h3>
+            <canvas id="scoreChart" height="180"></canvas>
+        </div>
+    </div>
+
+    <!-- Player Performance Table -->
+    <div style="background:#01172e; border:1px solid #1e3a5f; border-radius:12px; padding:1.5rem;">
+        <h3 style="margin-bottom:1rem; color:#38bdf8;">Top Player Efficiency</h3>
+        <table style="width:100%; border-collapse:collapse; text-align:left;">
+            <thead>
+                <tr style="border-bottom:2px solid #1e3a5f; color:#38bdf8;">
+                    <th style="padding:0.75rem;">Player</th>
+                    <th style="padding:0.75rem;">Matches</th>
+                    <th style="padding:0.75rem;">Win Rate</th>
+                    <th style="padding:0.75rem;">Cumulative Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var player in Model.TopPlayers)
+                {
+                    <tr style="border-bottom:1px solid #1e3a5f;">
+                        <td style="padding:0.75rem;">@player.Username</td>
+                        <td style="padding:0.75rem;">@player.MatchesPlayed</td>
+                        <td style="padding:0.75rem; color:#34d399;">@player.WinRate%</td>
+                        <td style="padding:0.75rem; font-weight:700; color:#38bdf8;">@player.TotalScore</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const labels = @Html.Raw(gameLabels);
+    const counts = @Html.Raw(gameCounts);
+    const avgScores = @Html.Raw(gameAvgScores);
+
+    new Chart(document.getElementById('matchesChart'), {
+        type: 'doughnut',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: counts,
+                backgroundColor: ['#38bdf8', '#34d399', '#f472b6', '#facc15'],
+                borderColor: '#01172e',
+                borderWidth: 2
+            }]
+        },
+        options: { plugins: { legend: { labels: { color: '#e2e8f0' } } } }
+    });
+
+    new Chart(document.getElementById('scoreChart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Avg Score',
+                data: avgScores,
+                backgroundColor: '#38bdf8',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            scales: {
+                x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e3a5f' } },
+                y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e3a5f' } }
+            },
+            plugins: { legend: { labels: { color: '#e2e8f0' } } }
+        }
+    });
+</script>

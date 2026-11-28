@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Webproject.Models.Entities;
+using Webproject.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,7 +9,7 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<ArenaArcadeContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
+builder.Services.AddScoped<GameValidationService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
