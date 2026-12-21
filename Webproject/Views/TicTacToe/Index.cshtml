@@ -1,8 +1,47 @@
-﻿@{
+@{
     ViewData["Title"] = "Tic-Tac-Toe";
 }
 
-<div style="text-align: center; padding: 3rem;">
-    <h2>Tic-Tac-Toe</h2>
-    <p style="color: #94a3b8; margin-top: 0.5rem;">Amina's Module — Ready for Frontend Integration</p>
+@section Styles {
+    <link rel="stylesheet" href="~/css/tictactoe.css" />
+}
+
+<div class="ttt-wrapper">
+    <h1>Tic-Tac-Toe</h1>
+
+    <div class="ttt-controls">
+        <label>
+            Mode:
+            <select id="tttMode">
+                <option value="pvp">Player vs Player</option>
+                <option value="pve" selected>Player vs Computer</option>
+            </select>
+        </label>
+
+        <label id="tttDiffLabel">
+            Difficulty:
+            <select id="tttDifficulty">
+                <option value="easy">Easy</option>
+                <option value="hard" selected>Hard (unbeatable)</option>
+            </select>
+        </label>
+
+        <button id="tttRestartBtn" class="btn-primary" type="button">New Game</button>
+    </div>
+
+    <div id="tttStatus" class="ttt-status" role="status" aria-live="polite">Player 1 (X) turn</div>
+
+    <div id="tttBoard" class="ttt-board" role="grid" aria-label="Tic-Tac-Toe board"></div>
+
+    <div class="ttt-scoreboard">
+        <span>X: <b id="tttWinsX">0</b></span>
+        <span>Draws: <b id="tttDraws">0</b></span>
+        <span>O: <b id="tttWinsO">0</b></span>
+    </div>
+
+    <p class="ttt-help">Click a cell, or use keys 1–9 (top-left to bottom-right). Arrow keys move between cells, Enter or Space places a mark, R restarts.</p>
 </div>
+
+@section Scripts {
+    <script src="~/js/tictactoe.js"></script>
+}

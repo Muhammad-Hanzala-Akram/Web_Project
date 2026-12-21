@@ -1,0 +1,113 @@
+.ttt-wrapper {
+    background-color: #01172e;
+    border: 1px solid #1e3a5f;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+    .ttt-wrapper h1 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        color: #ffffff;
+    }
+
+.ttt-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+    .ttt-controls label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #cbd5e1;
+        font-weight: 500;
+    }
+
+    .ttt-controls select {
+        background-color: #010b19;
+        color: #ffffff;
+        border: 1px solid #38bdf8;
+        padding: 0.45rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.95rem;
+    }
+
+.ttt-status {
+    background-color: #010b19;
+    border: 1px solid #0284c7;
+    color: #38bdf8;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+    .ttt-status.over {
+        color: #facc15;
+        border-color: #facc15;
+    }
+
+.ttt-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 360px;
+    margin: 0 auto 1.5rem;
+}
+
+.ttt-cell {
+    aspect-ratio: 1 / 1;
+    background-color: #010b19;
+    border: 2px solid #1e3a5f;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: clamp(2.2rem, 10vw, 3.6rem);
+    font-weight: 800;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+    .ttt-cell:hover:not(:disabled),
+    .ttt-cell:focus-visible {
+        border-color: #38bdf8;
+        outline: none;
+    }
+
+    .ttt-cell:disabled {
+        cursor: not-allowed;
+    }
+
+    .ttt-cell.x {
+        color: #38bdf8;
+    }
+
+    .ttt-cell.o {
+        color: #f472b6;
+    }
+
+    .ttt-cell.win {
+        background-color: #064e3b;
+        border-color: #34d399;
+    }
+
+.ttt-scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+}
+
+.ttt-help {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin: 0;
+}
