@@ -17,6 +17,88 @@
             <a asp-controller="TicTacToe" asp-action="Index">Tic-Tac-Toe</a>
             <a asp-controller="Leaderboard" asp-action="Index">Leaderboard</a>
             <a asp-controller="Analytics" asp-action="Index">Analytics</a>
+            <select id="activePlayerSelect"
+                    style="background:#01172e; color:#38bdf8; border:1px solid #1e3a5f; border-radius:6px; padding:4px 8px; cursor:pointer;">
+            </select>
+            <script>
+                (async function () {
+                    const select = document.getElementById('activePlayerSelect');
+                    const addBtn = document.getElementById('addPlayerBtn');
+                    if (!(select instanceof HTMLSelectElement)) return;
+
+                    try {
+                        const res = await fetch('/api/scores/players');
+                        if (!res.ok) return;
+                        const players = await res.json();
+                        if (!Array.isArray(players)) return;
+
+                        const savedId = localStorage.getItem('arenaUserId');
+                        let hasSavedId = false;
+
+                        for (const p of players) {
+                            const opt = document.createElement('option');
+                            opt.value = String(p.userId);
+                            opt.textContent = `Player: ${p.username}`;
+                            select.appendChild(opt);
+
+                            if (savedId && String(p.userId) === savedId) {
+                                hasSavedId = true;
+                            }
+                        }
+
+                        if (hasSavedId && savedId) {
+                            select.value = savedId;
+                        } else if (players.length > 0) {
+                            const firstId = String(players[0].userId);
+                            select.value = firstId;
+                            localStorage.setItem('arenaUserId', firstId);
+                        }
+
+                        select.addEventListener('change', () => {
+                            localStorage.setItem('arenaUserId', select.value);
+                        });
+                    } catch (err) {
+                        console.error('[Player Load Failed]', err);
+                    }
+
+                    if (addBtn instanceof HTMLButtonElement) {
+                        addBtn.addEventListener('click', async () => {
+                            const rawName = prompt('Enter new player name:');
+                            if (!rawName || !rawName.trim()) return;
+
+                            try {
+                                const res = await fetch('/api/scores/players', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ username: rawName.trim() })
+                                });
+                                const data = await res.json();
+
+                                if (!res.ok) {
+                                    alert(data.error || 'Could not add player.');
+                                    return;
+                                }
+
+                                const opt = document.createElement('option');
+                                opt.value = String(data.userId);
+                                opt.textContent = `Player: ${data.username}`;
+                                select.appendChild(opt);
+                                select.value = opt.value;
+                                localStorage.setItem('arenaUserId', opt.value);
+                            } catch (err) {
+                                console.error('[Add Player Failed]', err);
+                                alert('Failed to add player.');
+                            }
+                        });
+                    }
+                })();
+            </script>
+            <button id="addPlayerBtn" type="button" title="Add New Player"
+                    onclick="addArenaPlayer()"
+                    style="background:#0ea5e9; color:#01172e; border:none; border-radius:6px; padding:4px 9px; font-weight:700; cursor:pointer; position:relative; z-index:1000;">
+                +
+            </button>
+
         </nav>
     </header>
 
@@ -30,5 +112,39 @@
 
     <script src="~/js/game-bridge.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        async function addArenaPlayer() {
+            const rawName = prompt('Enter new player name:');
+            if (!rawName || !rawName.trim()) return;
+
+            try {
+                const res = await fetch('/api/scores/players', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: rawName.trim() })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    alert(data.error || 'Could not add player.');
+                    return;
+                }
+
+                const select = document.getElementById('activePlayerSelect');
+                if (select instanceof HTMLSelectElement) {
+                    const opt = document.createElement('option');
+                    opt.value = String(data.userId);
+                    opt.textContent = 'Player: ' + data.username;
+                    select.appendChild(opt);
+                    select.value = opt.value;
+                }
+                localStorage.setItem('arenaUserId', String(data.userId));
+                alert('Player "' + data.username + '" added!');
+            } catch (err) {
+                console.error('[Add Player Failed]', err);
+                alert('Failed to add player.');
+            }
+        }
+    </script>
 </body>
 </html>

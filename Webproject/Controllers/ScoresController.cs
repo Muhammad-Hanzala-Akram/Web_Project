@@ -95,5 +95,49 @@ namespace Webproject.Controllers
                 verifiedScore = validation.VerifiedScore
             });
         }
+        [HttpGet("players")]
+        public async Task<IActionResult> GetPlayers()
+        {
+            var players = await _context.Users
+                .OrderBy(u => u.UserId)
+                .Select(u => new { u.UserId, u.Username })
+                .ToListAsync();
+
+            return Ok(players);
+        }
+
+        [HttpPost("players")]
+        public async Task<IActionResult> AddPlayer([FromBody] CreatePlayerDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Username))
+                return BadRequest(new { error = "Player name is required." });
+
+            var cleanName = dto.Username.Trim();
+            var email = $"{cleanName.ToLower().Replace(" ", ".")}@arena.local";
+
+            var exists = await _context.Users.AnyAsync(u =>
+                u.Username.ToLower() == cleanName.ToLower() || u.Email.ToLower() == email);
+            if (exists)
+                return BadRequest(new { error = "Player already exists." });
+
+            var user = new User
+            {
+                Username = cleanName,
+                Email = email,
+                PasswordHash = null,
+                CreatedAt = DateTime.Now
+            };
+
+            _context.Users.Add(user);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { userId = user.UserId, username = user.Username });
+        }
     }
+
+    public class CreatePlayerDto
+    {
+        public string Username { get; set; } = string.Empty;
+    }
+
 }

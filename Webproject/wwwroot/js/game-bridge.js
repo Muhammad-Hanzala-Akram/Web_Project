@@ -1,6 +1,10 @@
 ﻿window.GameBridge = {
     currentSessionId: null,
 
+    getActiveUserId: function () {
+        return parseInt(localStorage.getItem('arenaUserId') || '1', 10);
+    },
+
     startSession: async function (gameName, initialState = {}) {
         try {
             const response = await fetch('/api/scores/session/start', {
@@ -8,7 +12,7 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     gameName: gameName,
-                    userId: 1,
+                    userId: this.getActiveUserId(),
                     initialStateJson: JSON.stringify(initialState)
                 })
             });
@@ -30,7 +34,7 @@
             score: score,
             movesCount: movesCount,
             durationSeconds: durationSeconds,
-            userId: 1
+            userId: this.getActiveUserId()
         };
 
         try {
